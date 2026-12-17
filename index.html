@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rosary</title>
+  <meta name="description" content="A prayer slideshow for the Rosary, with editable prayers and sequences.">
+  <meta name="theme-color" content="#FBF8F1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rosary">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="fonts/Piazzolla.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm7.4-2.2.1-1-.1-1 1.8-1.4-1.8-3.1-2.1.9a7 7 0 0 0-1.7-1L15.2 4h-3.6l-.3 2.4a7 7 0 0 0-1.7 1l-2.1-.9-1.8 3.1L7.5 11l-.1 1 .1 1-1.8 1.4 1.8 3.1 2.1-.9a7 7 0 0 0 1.7 1l.3 2.4h3.6l.3-2.4a7 7 0 0 0 1.7-1l2.1.9 1.8-3.1L19.4 13Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 15 7-7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v11H9zM5 15V4h10"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 8"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <!-- ===================== Setup ===================== -->
+  <main id="setup" class="screen">
+    <header class="topbar">
+      <h1>Rosary App <span class="byline">by D. Carajay</span></h1>
+      <button id="btn-settings" class="icon-btn" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+    </header>
+    <div class="scroll">
+      <section class="card">
+        <label class="field"><span class="cap">Language</span><select id="sel-lang"></select></label>
+        <label class="field"><span class="cap">Mystery set</span><select id="sel-mystery"></select><small id="mystery-hint" class="hint"></small></label>
+        <label class="field"><span class="cap">Preset</span><select id="sel-preset"></select></label>
+        <button id="btn-reset" class="link-btn" type="button">Reset to default</button>
+      </section>
+      <section class="card">
+        <h2 class="cap">Options</h2>
+        <div id="toggles" class="toggles"></div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="cap">Sequence <span id="seq-count" class="hint"></span> <span id="seq-edited" class="badge" hidden>edited</span></h2>
+          <button id="btn-edit" class="secondary small" type="button">Edit sequence</button>
+        </div>
+        <div id="draft-banner" class="banner" hidden>
+          <span>You have unsaved edits from your last visit.</span>
+          <span class="banner-btns"><button id="draft-restore" type="button">Restore</button><button id="draft-discard" type="button">Discard</button></span>
+        </div>
+        <p id="seq-error" class="error" hidden></p>
+        <ol id="seq-list" class="seq"></ol>
+      </section>
+    </div>
+    <footer class="bottom-bar">
+      <button id="btn-start" class="primary big" type="button">Start slideshow</button>
+    </footer>
+  </main>
+
+  <!-- ===================== Player ===================== -->
+  <main id="player" class="screen" hidden>
+    <header class="p-head">
+      <span id="p-section" class="p-section"></span>
+      <div class="p-tools">
+        <button id="p-focus" class="icon-btn" aria-label="Focus mode"><svg><use href="#i-focus"/></svg></button>
+        <button id="p-close" class="icon-btn" aria-label="Back to setup"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+    <div class="progress"><div id="p-fill"></div></div>
+    <div id="p-beads" class="beads" hidden>
+      <div id="p-bead-label" class="bead-label"></div>
+      <div id="p-bead-dots" class="bead-dots"></div>
+    </div>
+    <section id="p-stage" class="stage" aria-live="polite">
+      <div id="p-body" class="slide-body">
+        <div id="p-text" class="slide-text"></div>
+        <div id="p-measure" class="slide-text measure" aria-hidden="true"></div>
+      </div>
+    </section>
+    <nav class="p-nav">
+      <button id="p-back" class="nav-btn" aria-label="Previous"><svg><use href="#i-prev"/></svg><span>Back</span></button>
+      <button id="p-counter" class="counter" aria-label="Jump to a section"></button>
+      <button id="p-aa" class="nav-btn aa" aria-label="Text and display">Aa</button>
+      <button id="p-next" class="nav-btn next" aria-label="Next"><span>Next</span><svg><use href="#i-next"/></svg></button>
+    </nav>
+    <button id="p-exit-focus" class="focus-exit" aria-label="Show controls" hidden><svg><use href="#i-focus"/></svg></button>
+  </main>
+
+  <!-- ===================== Editor ===================== -->
+  <main id="editor" class="screen" hidden>
+    <header class="e-head">
+      <button id="e-back" class="icon-btn" aria-label="Done"><svg><use href="#i-prev"/></svg></button>
+      <div class="e-title"><h1>Edit sequence</h1><p id="e-sub" class="hint"></p></div>
+      <button id="e-undo" class="icon-btn" aria-label="Undo"><svg><use href="#i-undo"/></svg></button>
+      <button id="e-save" class="secondary small" type="button">Save as&hellip;</button>
+    </header>
+    <p id="e-hint" class="e-hint"></p>
+    <ol id="e-list" class="e-list"></ol>
+    <nav class="e-actions" aria-label="Step actions">
+      <button id="e-up" type="button"><svg><use href="#i-up"/></svg><span>Up</span></button>
+      <button id="e-down" type="button"><svg><use href="#i-down"/></svg><span>Down</span></button>
+      <button id="e-dup" type="button"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+      <button id="e-del" type="button"><svg><use href="#i-trash"/></svg><span>Remove</span></button>
+      <button id="e-add" type="button" class="add"><svg><use href="#i-plus"/></svg><span>Insert</span></button>
+    </nav>
+  </main>
+
+  <!-- ===================== Shared ===================== -->
+  <div id="sheet-backdrop" class="sheet-backdrop" hidden>
+    <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-head"><h2 id="sheet-title"></h2><button id="sheet-close" class="icon-btn" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input id="file-input" type="file" accept=".csv,text/csv" hidden>
+  <input id="preset-input" type="file" accept=".json,application/json" multiple hidden>
+  <noscript><p style="padding:2rem;font-family:sans-serif">This app needs JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

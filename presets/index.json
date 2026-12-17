@@ -1,0 +1,8 @@
+{
+  "presets": [
+    "dominican",
+    "roman_default",
+    "roman_litany",
+    "spanish"
+  ]
+}
