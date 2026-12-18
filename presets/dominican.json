@@ -1,7 +1,7 @@
 {
   "name": "Dominican Tradition",
   "order": 4,
-  "defaults": {"intentions": false, "fatima": false, "concluding_hm": false, "litany": false},
+  "defaults": {"intentions": false, "fatima": false, "concluding_hm": false, "litany": false, "litany_saints": false},
   "items": [
     {"section": "Opening Versicles"},
     {"id": "sign_of_cross"},
@@ -31,6 +31,7 @@
     {"id": "glory_be"},
     {"section": "Closing Prayers"},
     {"id": "hail_holy_queen"},
+    {"id": "litany_saints_*", "label": "Litany of the Saints","title": "Litany of the Saints","if": "litany_saints"},
     {"id": "closing_prayer"}
   ]
 }
