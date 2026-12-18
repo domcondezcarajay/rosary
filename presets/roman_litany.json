@@ -2,5 +2,5 @@
   "name": "Modern Roman Tradition (with Litany)",
   "order": 2,
   "extends": "roman_default",
-  "defaults": {"litany": true}
+  "defaults": {"litany": true, "litany_saints": true}
 }
