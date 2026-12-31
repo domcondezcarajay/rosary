@@ -1,7 +1,7 @@
 // Service worker: caches the whole app so it works offline.
 // Strategy: serve from cache immediately, refresh the cache in the background
 // (stale-while-revalidate). Bump VERSION when you add or rename files below.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `rosary-${VERSION}`;
 
 const SHELL = [
